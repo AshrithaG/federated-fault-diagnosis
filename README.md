@@ -16,7 +16,7 @@ robustness to a multi-seed test it does not pass.
 |---|---|---|
 | centralized (upper bound) | 99.9% | — |
 | FedAvg, IID clients | 95.7% ± 3.4 | 18 |
-| FedAvg, non-IID (α=0.1), light local work | 89.5% ± 1.7 | 47 |
+| FedAvg, non-IID (α=0.1), light local work | 89.4% ± 1.7 | 47 |
 | FedProx (μ=1.0), non-IID, light local work | 87.7% ± 6.4 | 46 |
 | FedAvg, non-IID (α=0.1), heavy local work | 96.5% ± 3.5 | 21 |
 | FedProx (μ=1.0), non-IID, heavy local work | 95.7% ± 1.1 | 29 |
@@ -91,7 +91,7 @@ the seed also reshuffles the partition, so the band covers partition luck too).
 - **FedProx did not beat FedAvg here — and that's the finding.** Across both
   regimes and 3 seeds (with μ tuned by probe runs over {0.1, 1.0}), the
   proximal term never improved final accuracy or rounds-to-target. Its one
-  consistent effect: a 3× reduction in seed-to-seed variance in the
+  consistent effect: a 3× smaller seed-to-seed standard deviation in the
   heavy-local-work regime (±1.1 vs ±3.5), where client drift is what it
   suppresses. Under light local work the dominant noise source is
   *participation sampling* — which client subset gets averaged — and shrinking
